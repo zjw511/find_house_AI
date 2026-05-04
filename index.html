@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>租房对比工具</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-title">&#x1F3E0; 个人租房对比工具</h1>
+    <p class="app-subtitle">输入房源信息，设置偏好条件，一键生成AI对比报告</p>
+  </header>
+
+  <main class="app-main">
+    <!-- 左侧：房源管理 -->
+    <section class="panel panel-left">
+      <div class="panel-header">
+        <h2 class="panel-title">&#x1F3E0; 房源录入</h2>
+        <span class="panel-badge" id="houseCount">0</span>
+      </div>
+      <div class="panel-body">
+        <div class="card card-form">
+          <h3 class="card-title" id="formTitle">添加新房源</h3>
+          <form class="form" id="houseForm">
+            <input type="hidden" id="houseId">
+            <input type="hidden" id="editId">
+
+            <div class="form-group">
+              <label class="form-label" for="name">房源名称 <span class="required">*</span></label>
+              <input class="form-input" type="text" id="name" placeholder="如：望京花园A栋301" required maxlength="100">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="location">位置 <span class="required">*</span></label>
+                <input class="form-input" type="text" id="location" placeholder="如：朝阳区望京" required maxlength="100">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="roomType">房型 <span class="required">*</span></label>
+                <select class="form-input" id="roomType" required>
+                  <option value="">请选择</option>
+                  <option value="一室零厅">一室零厅</option>
+                  <option value="一室一厅">一室一厅</option>
+                  <option value="二室一厅">二室一厅</option>
+                  <option value="二室二厅">二室二厅</option>
+                  <option value="三室一厅">三室一厅</option>
+                  <option value="三室二厅">三室二厅</option>
+                  <option value="四室及以上">四室及以上</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="price">月租金（元） <span class="required">*</span></label>
+                <input class="form-input" type="number" id="price" placeholder="如：3500" required min="0" step="100">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="area">面积（&#x33A1;）</label>
+                <input class="form-input" type="number" id="area" placeholder="如：60" min="1" step="1">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="floor">楼层</label>
+                <input class="form-input" type="text" id="floor" placeholder="如：12/28层" maxlength="50">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="orientation">朝向</label>
+                <select class="form-input" id="orientation">
+                  <option value="">不限</option>
+                  <option value="朝南">朝南</option>
+                  <option value="朝北">朝北</option>
+                  <option value="朝东">朝东</option>
+                  <option value="朝西">朝西</option>
+                  <option value="南北通透">南北通透</option>
+                  <option value="东南">东南</option>
+                  <option value="西南">西南</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">配套设施</label>
+              <div class="checkbox-group" id="facilityChecks">
+                <label class="checkbox-item"><input type="checkbox" value="空调"> 空调</label>
+                <label class="checkbox-item"><input type="checkbox" value="洗衣机"> 洗衣机</label>
+                <label class="checkbox-item"><input type="checkbox" value="冰箱"> 冰箱</label>
+                <label class="checkbox-item"><input type="checkbox" value="热水器"> 热水器</label>
+                <label class="checkbox-item"><input type="checkbox" value="暖气"> 暖气</label>
+                <label class="checkbox-item"><input type="checkbox" value="WiFi"> WiFi</label>
+                <label class="checkbox-item"><input type="checkbox" value="衣柜"> 衣柜</label>
+                <label class="checkbox-item"><input type="checkbox" value="床"> 床</label>
+                <label class="checkbox-item"><input type="checkbox" value="沙发"> 沙发</label>
+                <label class="checkbox-item"><input type="checkbox" value="电视"> 电视</label>
+                <label class="checkbox-item"><input type="checkbox" value="燃气灶"> 燃气灶</label>
+                <label class="checkbox-item"><input type="checkbox" value="油烟机"> 油烟机</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="decoration">装修情况</label>
+              <select class="form-input" id="decoration">
+                <option value="">请选择</option>
+                <option value="精装修">精装修</option>
+                <option value="简装">简装</option>
+                <option value="毛坯">毛坯</option>
+                <option value="豪华装修">豪华装修</option>
+                <option value="新装修">新装修</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact">联系方式</label>
+              <input class="form-input" type="text" id="contact" placeholder="如：房东/中介 138xxxx" maxlength="100">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="webLink">网站链接</label>
+              <div class="image-input-row">
+                <input class="form-input" type="url" id="webLink" placeholder="如：https://www.zufang.com/room/12345" maxlength="500">
+                <button type="button" class="btn btn-accent btn-sm" id="btnSmartFill">🪄 智能识别填充</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="imageUrl">图片链接</label>
+              <div class="image-input-row">
+                <input class="form-input" type="url" id="imageUrl" placeholder="如：https://example.com/room.jpg" maxlength="500">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnPreviewImage">预览</button>
+              </div>
+              <div class="image-preview" id="imagePreview" style="display:none;">
+                <img id="imagePreviewImg" alt="房源预览" style="max-width:100%;max-height:240px;border-radius:6px;border:1px solid var(--color-border);">
+                <button type="button" class="btn btn-text btn-sm" id="btnRemovePreview" style="margin-top:4px;">移除预览</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="remark">备注</label>
+              <textarea class="form-input form-textarea" id="remark" rows="3" placeholder="如：押一付三、包物业、可养宠物、近地铁…" maxlength="300"></textarea>
+              <span class="char-count" id="remarkCount">0/300</span>
+            </div>
+
+            <div class="card card-form" id="manualPasteArea" style="margin-top:4px;">
+              <h3 class="card-title" style="margin-bottom:10px;">📋 手动粘贴提取</h3>
+              <p class="weight-hint">从租房网站复制房源描述文字，粘贴后 AI 自动提取关键信息填入表单</p>
+              <textarea class="form-input form-textarea" id="pasteContent" rows="6" placeholder="将租房网站页面上的房源描述文字粘贴到这里…"></textarea>
+              <div class="form-actions" style="margin-top:10px;">
+                <button type="button" class="btn btn-accent" id="btnPasteExtract">🤖 从粘贴内容提取</button>
+                <button type="button" class="btn btn-secondary" id="btnHidePaste">折叠</button>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="btnSubmit">
+                <span id="btnSubmitText">&#x1F4BE; 保存房源</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="btnCancel" style="display:none;">取消编辑</button>
+              <button type="button" class="btn btn-danger" id="btnClearAll">&#x1F5D1; 清空全部</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card card-list">
+          <div class="card-title-row">
+            <h3 class="card-title">已保存的房源</h3>
+            <span class="tag tag-saved" id="savedCount">共 0 套</span>
+          </div>
+          <div class="property-list" id="houseList">
+            <div class="empty-state">
+              <span class="empty-icon">&#x1F4CB;</span>
+              <p>暂无房源信息</p>
+              <p class="empty-hint">在上方表单中填写并保存你的第一个房源吧</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧：条件偏好 + AI报告 -->
+    <section class="panel panel-right">
+      <div class="panel-header">
+        <h2 class="panel-title">&#x2699;&#xFE0F; 条件与偏好</h2>
+      </div>
+      <div class="panel-body" id="prefPanelBody">
+        <!-- 硬性条件 -->
+        <div class="card card-form">
+          <h3 class="card-title section-hard">&#x1F512; 硬性条件设置</h3>
+          <div class="form">
+            <div class="form-group">
+              <label class="form-label" for="hBudgetMin">预算范围（元/月）</label>
+              <div class="range-group">
+                <input class="form-input" type="number" id="hBudgetMin" placeholder="最低" step="100" min="0">
+                <span class="range-sep">—</span>
+                <input class="form-input" type="number" id="hBudgetMax" placeholder="最高" step="100" min="0">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="hAreaMin">面积范围（&#x33A1;）</label>
+              <div class="range-group">
+                <input class="form-input" type="number" id="hAreaMin" placeholder="最小" step="1" min="0">
+                <span class="range-sep">—</span>
+                <input class="form-input" type="number" id="hAreaMax" placeholder="最大" step="1" min="0">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">期望位置</label>
+              <div class="tag-input-wrap">
+                <input class="form-input" type="text" id="inputLocationTag" placeholder="输入位置后按回车添加">
+              </div>
+              <div class="tag-container" id="locationTags">
+                <span class="tag-placeholder">尚未添加位置标签</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">要求房型</label>
+              <div class="checkbox-grid" id="hRoomTypeChecks"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="hFloor">楼层要求</label>
+              <input class="form-input" type="text" id="hFloor" placeholder="如：10层以上 / 非底层 / 有电梯" maxlength="100">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">必要设施</label>
+              <div class="checkbox-grid" id="hFacilityChecks"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 软偏好 -->
+        <div class="card card-form">
+          <h3 class="card-title section-soft">&#x1F308; 软偏好设置</h3>
+          <div class="form">
+            <div class="form-group">
+              <label class="form-label">装修风格偏好</label>
+              <div class="checkbox-grid" id="sDecorationChecks"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">周边设施需求</label>
+              <div class="checkbox-grid" id="sFacilityChecks"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">交通便利性</label>
+              <div class="checkbox-grid" id="sTransportChecks"></div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="sOrientation">朝向偏好</label>
+                <select class="form-input" id="sOrientation">
+                  <option value="">不限</option>
+                  <option value="朝南">朝南</option>
+                  <option value="朝北">朝北</option>
+                  <option value="朝东">朝东</option>
+                  <option value="朝西">朝西</option>
+                  <option value="南北通透">南北通透</option>
+                  <option value="东南">东南</option>
+                  <option value="西南">西南</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="sFloorPref">楼层偏好</label>
+                <select class="form-input" id="sFloorPref">
+                  <option value="">不限</option>
+                  <option value="低层">低层（1-6层）</option>
+                  <option value="中层">中层（7-15层）</option>
+                  <option value="高层">高层（16层以上）</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 权重设置 -->
+        <div class="card card-form">
+          <h3 class="card-title section-weight">&#x2696;&#xFE0F; 偏好权重设置</h3>
+          <p class="weight-hint">拖动滑块为各项软偏好设置权重，权重越高越重要</p>
+          <div class="weight-groups" id="weightGroups">
+          </div>
+          <div class="weight-summary" id="weightSummary">权重合计: 100%（已平衡）</div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="btnSavePrefs">&#x1F4BE; 保存条件偏好</button>
+          <button type="button" class="btn btn-secondary" id="btnResetPrefs">恢复默认</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部：AI对比报告区域 -->
+    <div class="report-section" id="reportSection">
+      <div class="report-trigger">
+        <button type="button" class="btn btn-accent btn-lg" id="btnGenReport">
+          &#x2728; 生成AI对比报告
+        </button>
+        <p class="report-hint" id="reportHint">请先添加房源并设置偏好条件</p>
+      </div>
+      <div class="report-container" id="reportContainer" style="display:none;">
+        <div class="card" style="padding:24px;">
+          <div class="card-title-row">
+            <h3 class="card-title">&#x1F4CA; AI对比分析报告</h3>
+            <button type="button" class="btn btn-text" id="btnCloseReport">&#x2715; 关闭</button>
+          </div>
+          <div class="report-content" id="reportContent"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <div class="ai-modal-overlay" id="aiModal" style="display:none;">
+    <div class="ai-modal">
+      <div class="ai-modal-header">
+        <span class="ai-modal-title">AI 分析</span>
+        <button class="btn btn-text" id="btnCloseAI">✕</button>
+      </div>
+      <div class="ai-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
